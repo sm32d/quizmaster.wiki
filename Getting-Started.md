@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Requirements
 
 - node.js (> 18)
