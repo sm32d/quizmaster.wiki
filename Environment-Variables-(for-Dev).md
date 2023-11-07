@@ -1,5 +1,3 @@
-# Environment Variables (for Dev)
-
 > Note: These files are conventionally not supposed to be committed to source code repository for security purposes. In production environment, these variables are set using the service used to deploy the app.
 
 For both the backend and frontend, there are some values that need to be passed to the add as environment variables. This can be achieved by using a ``.env`` file for go backend and a ``.env.local`` file for next.js front-end.
