@@ -1,2 +1,2 @@
-- [Getting Started](https://github.com/sm32d/quizmaster/wiki/Getting-Started)
+- [Home](https://github.com/sm32d/quizmaster/wiki)
 - [Environment Variables (for Dev)](https://github.com/sm32d/quizmaster/wiki/Environment-Variables-(for-Dev))
