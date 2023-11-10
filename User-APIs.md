@@ -2,7 +2,7 @@
 
 The following models are used in the project:
 
-* `User`: Represents a user in the system.
+* [`User`](https://github.com/sm32d/quizmaster/wiki/User-Model): Represents a user in the system.
 
 ## Controllers
 
@@ -14,10 +14,21 @@ The following controllers handle the incoming requests:
 
 The following methods are used in the user service:
 
-* `GetUserByEmail`: Retrieves a user by their email address.
-* `GetUserByProviderAccountId`: Retrieves a user by their provider account ID.
-* `InsertUser`: Inserts a new user into the database.
-* `UpdateUserByProviderAccountID`: Updates a user by their provider account ID.
+### GetUserByEmail
+
+This service retrieves a user by their email address. It takes the user's email address as input and returns a pointer to a `User` object if the user exists, or `nil` otherwise.
+
+### GetUserByProviderAccountId
+
+This service retrieves a user by their provider account ID. It takes the user's provider account ID as input and returns a pointer to a `User` object if the user exists, or `nil` otherwise.
+
+### InsertUser
+
+This service inserts a new user into the database. It takes a `User` object as input and returns the user's ID if the user is successfully inserted, or an error otherwise.
+
+### UpdateUserByProviderAccountID
+
+This service updates a user by their provider account ID. It takes a `User` object as input and updates the user in the database if the user exists. Otherwise, an error is returned.
 
 ## Routes
 
@@ -33,6 +44,16 @@ The following routes are available:
 **`/api/login`**
 
 **Method:** POST
+
+This endpoint creates a new user or updates an existing user. The request body should contain a JSON object with the following fields:
+
+* `username`: The user's username.
+* `name`: The user's name.
+* `email`: The user's email address.
+* `provider`: The provider that the user authenticated with (e.g., Google, Facebook, etc.).
+* `providerAccountId`: The user's ID with the provider.
+
+If the user does not already exist, a new user will be created. Otherwise, the existing user will be updated with the new information.
 
 **Request body:**
 
@@ -83,6 +104,12 @@ If the user is created successfully, the response body will contain the user's d
 **`/api/user`**
 
 **Method:** POST
+
+This endpoint retrieves a user by their email address. The request body should contain a JSON object with the following field:
+
+* `email`: The user's email address.
+
+If a user with the specified email address exists, the user will be returned in the response body. Otherwise, a 404 error will be returned.
 
 **Request body:**
 
