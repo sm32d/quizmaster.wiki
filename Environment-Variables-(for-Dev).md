@@ -10,25 +10,32 @@ Create ``.env`` file in the root `/` directory of the project with the following
 
 ```
 MONGODB_URI=link to mongodb server
+ALLOWED_ORIGINS=http://localhost:3000, https://example.com
 ```
 
-Note: for local server, this value is mostly ``mongodb://localhost:27017``
+Note:
+- For local server, this value is mostly ``mongodb://localhost:27017``
+- Allowed origins is to set CORS allowed origins so that the frontend hosted at that domain can consume backend APIs
 
 ## Frontend
 
 Create ``.env.local`` file in the `/web` directory of the project with the following contents
 
 ```
+NEXTAUTH_URL=...
 BACKEND_URI=...
 NEXTAUTH_SECRET=...
 GITHUB_ID=...
 GITHUB_SECRET=...
 GOOGLE_CLIENT_ID=...
 GOOGLE_CLIENT_SECRET=...
+FACEBOOK_CLIENT_ID=...
+FACEBOOK_CLIENT_SECRET=...
 ```
 
 ### Legend
 
+- *NEXTAUTH_URL* is the link where the front-end is to be hosted. For local development, this should __not__ be set
 - *BACKEND_URI* is the link to the backend server. For local development, this project is configured to use ``http://localhost:3001``
 - *NEXTAUTH_SECRET* is a randomly generated secret for NextAuthJS using
 
@@ -37,3 +44,4 @@ GOOGLE_CLIENT_SECRET=...
      ``` 
 - *GITHUB_ID* and *GITHUB_SECRET* are provided by GitHub after [creating the oAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) in Github
 - *GOOGLE_CLIENT_ID* and *GOOGLE_CLIENT_SECRET* are provided by Google after [creating the oAuth app](https://developers.google.com/identity/protocols/oauth2) in Google
+- *FACEBOOK_CLIENT_ID* and *FACEBOOK_CLIENT_SECRET* are provided by Facebook after [creating the oAuth app](https://developers.facebook.com/apps/) in Facebook
