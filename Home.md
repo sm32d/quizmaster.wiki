@@ -12,3 +12,7 @@
 ### API Docs
 
 - [User APIs](https://github.com/sm32d/quizmaster/wiki/User-APIs)
+
+### Deployment
+
+- [Using cloudflared](https://github.com/sm32d/quizmaster/wiki/Deployment-Using-Cloudflare-One-Dash-(Cloudflared))
