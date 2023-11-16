@@ -10,12 +10,14 @@ Create ``.env`` file in the root `/` directory of the project with the following
 
 ```
 MONGODB_URI=link to mongodb server
-ALLOWED_ORIGINS=http://localhost:3000, https://example.com
+ALLOWED_ORIGINS=...
+API_KEY=...
 ```
 
 Note:
-- For local server, this value is mostly ``mongodb://localhost:27017``
-- Allowed origins is to set CORS allowed origins so that the frontend hosted at that domain can consume backend APIs
+- *MONGODB_URI* is the connection string to mongodb server. For local server, this value is mostly ``mongodb://localhost:27017``
+- *ALLOWED_ORIGINS* is to set CORS allowed origins so that the frontend hosted at that domain can consume backend APIs. E.g. ``http://localhost:3000, https://example.com``
+- *API_KEY* is an authorisation key that all the APIs will need in the request. It can be generated as follows: ``openssl rand -hex 16``
 
 ## Frontend
 
@@ -24,6 +26,7 @@ Create ``.env.local`` file in the `/web` directory of the project with the follo
 ```
 NEXTAUTH_URL=...
 BACKEND_URI=...
+BACKEND_API_KEY=...
 NEXTAUTH_SECRET=...
 GITHUB_ID=...
 GITHUB_SECRET=...
@@ -37,6 +40,7 @@ FACEBOOK_CLIENT_SECRET=...
 
 - *NEXTAUTH_URL* is the link where the front-end is to be hosted. For local development, this should __not__ be set
 - *BACKEND_URI* is the link to the backend server. For local development, this project is configured to use ``http://localhost:3001``
+- *BACKEND_API_KEY* is the backend for API authorisation
 - *NEXTAUTH_SECRET* is a randomly generated secret for NextAuthJS using
 
      ```sh
