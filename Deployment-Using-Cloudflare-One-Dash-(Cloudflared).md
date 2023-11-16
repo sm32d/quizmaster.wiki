@@ -1,7 +1,7 @@
 ## Prerequisites
 
 - A computer :)
-- Docker Compose
+- [Docker Compose](https://linuxtldr.com/installation-of-docker-and-docker-compose/)
 - Cloudflare Account
 - [cloudflared daemon](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
 
