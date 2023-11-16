@@ -12,8 +12,12 @@
 Below are the checkpoints before deploying the app:
 
 - Build the Go app for the server
-- Setup the Dockerfile for Go app and NextJS
-- Run docker container
+- [Setup the Docker Compose file](https://github.com/sm32d/quizmaster/wiki/Deployment-Using-Cloudflare-One-Dash-(Cloudflared)#docker-compose-file)
+- Deploy the Containers
+  
+  ```sh
+  docker compose up -d --build
+  ```
 
 ### Cloudflare One Dash - Deploy
 
@@ -110,4 +114,10 @@ services:
       - FACEBOOK_CLIENT_SECRET=...
 ```
 
-More information on environment variables is available [here](https://github.com/sm32d/quizmaster/wiki/Environment-Variables-(for-Dev))
+The above file creates three containers:
+
+1. Go app container, `backend`
+2. Next app container, `frontend`
+3. MongoDB container, `mongo`
+
+Note: More information on environment variables is available [here](https://github.com/sm32d/quizmaster/wiki/Environment-Variables-(for-Dev))
