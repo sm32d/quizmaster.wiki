@@ -1,6 +1,7 @@
 ## Prerequisites
 
 - A computer :)
+- Docker Compose
 - Cloudflare Account
 - [cloudflared daemon](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
 
@@ -10,8 +11,9 @@
 
 Below are the checkpoints before deploying the app:
 
-- Ensure that the `Environment Variables` for Backend and Frontend are set up as per [this](https://github.com/sm32d/quizmaster/wiki/Environment-Variables-(for-Dev))
-
+- Build the Go app for the server
+- Setup the Dockerfile for Go app and NextJS
+- Run docker container
 
 ### Cloudflare One Dash - Deploy
 
@@ -60,3 +62,52 @@ After installing `cloudflared`, following are the steps to set up the tunnel (as
    ```sh
    cloudflared tunnel run <tunnel-name>
    ```
+
+## References
+
+### Docker Compose File
+
+Place a file called ``docker-compose.yaml`` in the root directory of the project with the following content:
+
+```yaml
+version: '3.8'
+services:
+  mongo:
+    image: mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+
+  backend:
+    restart: always
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - MONGODB_URI=mongodb://root:example@mongo:27017/
+      - ALLOWED_ORIGINS=...
+      - API_KEY=...
+
+  frontend:
+    restart: always
+    build:
+      context: ./web
+      dockerfile: ./Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URI=...
+      - BACKEND_API_KEY=...
+      - NEXTAUTH_SECRET=...
+      - GITHUB_ID=...
+      - GITHUB_SECRET=...
+      - GOOGLE_CLIENT_ID=...
+      - GOOGLE_CLIENT_SECRET=...
+      - FACEBOOK_CLIENT_ID=...
+      - FACEBOOK_CLIENT_SECRET=...
+```
+
+More information on environment variables is available [here](https://github.com/sm32d/quizmaster/wiki/Environment-Variables-(for-Dev))
